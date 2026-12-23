@@ -292,7 +292,10 @@ def main(argv: list | None = None) -> int:
                         help="Emit findings as JSON.")
     parser.add_argument("--rebuild", metavar="TARGET_REPO",
                         help="Refresh the target index from a target catalog checkout.")
-    parser.add_argument("--catalog-scope", default="dea-catalog-business-capabilities",\n                        choices=["dea-catalog-business-capabilities", "dea-catalog-business-objects"],\n                        help="Target catalogue identity scope for --check-drift.")\n    parser.add_argument("--check-drift", metavar="TARGET_REPO",
+    parser.add_argument("--catalog-scope", default="dea-catalog-business-capabilities",
+                        choices=["dea-catalog-business-capabilities", "dea-catalog-business-objects"],
+                        help="Target catalogue identity scope for --check-drift.")
+    parser.add_argument("--check-drift", metavar="TARGET_REPO",
                         help="Compare the pinned snapshot against a live target catalog checkout; "
                              "exit 1 if pinned records were removed upstream or a wired target is missing live.")
     args = parser.parse_args(argv)
