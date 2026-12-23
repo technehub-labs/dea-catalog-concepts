@@ -229,3 +229,28 @@ def test_non_active_target_fires_xref_003(monkeypatch, tmp_path: Path):
     findings = mod.evaluate(tmp_path)
     assert any(f["rule"] == "XREF-003" for f in findings)
     assert "only active targets" in findings[0]["diagnostic"] or any("only active targets" in f["diagnostic"] for f in findings)
+
+
+
+def test_business_objects_drift_clean_when_live_matches_pin(tmp_path: Path):
+    mod = _load_module()
+    idx = mod._load_target_index()
+    ids = list(idx["catalogs"]["dea-catalog-business-objects"]["pinned"]["records"])
+    repo = _write_target_repo(tmp_path, ids)
+    findings, report = mod.check_drift(repo, "dea-catalog-business-objects")
+    assert findings == []
+    assert report["drift"] is False
+    assert report["pinned_count"] == 74
+    assert report["live_count"] == 74
+
+
+def test_business_objects_drift_detects_removed_target(tmp_path: Path):
+    mod = _load_module()
+    idx = mod._load_target_index()
+    ids = list(idx["catalogs"]["dea-catalog-business-objects"]["pinned"]["records"])
+    removed_id = ids[0]
+    repo = _write_target_repo(tmp_path, [rid for rid in ids if rid != removed_id])
+    findings, report = mod.check_drift(repo, "dea-catalog-business-objects")
+    assert report["drift"] is True
+    assert removed_id in report["removed_upstream"]
+    assert any(f["rule"] == "ES-007" and f["record_id"] == removed_id for f in findings)
