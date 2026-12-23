@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+- CR-024: add owner-approved Business Capabilities and Business Objects target snapshots to the Concepts resolver; enforce both historical/current pins and active-only target eligibility.
+- Correct the Concepts reference contract's bootstrap revision statement to the owner-approved `dad90eb800dafc138767f58872dabaf3e73eb1ff` baseline.
+
+
 All notable changes to the Concepts Catalog (dea-catalog-concepts) are documented here. Format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this
 repository is governed by change requests (`change-requests/`).
