@@ -79,8 +79,10 @@ def test_unresolvable_target_fires(tmp_path: Path):
     _write_record(tmp_path, {"target": "capabilities:capability-nope-zzz999",
                              "scope": "dea-catalog-business-capabilities"})
     findings = mod.evaluate(tmp_path)
-    assert [f["rule"] for f in findings] == ["ES-006"]
-    assert "does not resolve" in findings[0]["diagnostic"]
+    assert [f["rule"] for f in findings] == ["ES-006", "ES-006"]
+    assert all("does not resolve" in f["diagnostic"] for f in findings)
+    assert "pinned snapshot" in findings[0]["diagnostic"]
+    assert "current snapshot" in findings[1]["diagnostic"]
 
 
 def test_resolvable_target_passes(tmp_path: Path):
@@ -96,7 +98,7 @@ def test_wrong_scope_fires_no_index(tmp_path: Path):
                              "scope": "dea-catalog-concepts"})
     findings = mod.evaluate(tmp_path)
     assert [f["rule"] for f in findings] == ["ES-006"]
-    assert "no target index" in findings[0]["diagnostic"]
+    assert "not an allowed target scope" in findings[0]["diagnostic"]
 
 
 def test_catalog_internal_edges_ignored(tmp_path: Path):
@@ -208,3 +210,47 @@ def test_drift_added_upstream_informational_only(tmp_path: Path):
     assert findings == []
     assert report["drift"] is False
     assert "capabilities:capability-brand-new-aaa111" in report["added_upstream"]
+
+
+def test_business_object_target_resolves_at_both_approved_pins(tmp_path: Path):
+    mod = _load_module()
+    _write_record(tmp_path, {"target": "objects:object-customer-2qvphc",
+                             "scope": "dea-catalog-business-objects"})
+    assert mod.evaluate(tmp_path) == []
+
+
+def test_non_active_target_fires_xref_003(monkeypatch, tmp_path: Path):
+    mod = _load_module()
+    index = mod._load_target_index()
+    index["catalogs"]["dea-catalog-business-objects"]["current"]["records"]["objects:object-customer-2qvphc"] = "proposed"
+    monkeypatch.setattr(mod, "_load_target_index", lambda path=None: index)
+    _write_record(tmp_path, {"target": "objects:object-customer-2qvphc",
+                             "scope": "dea-catalog-business-objects"})
+    findings = mod.evaluate(tmp_path)
+    assert any(f["rule"] == "XREF-003" for f in findings)
+    assert "only active targets" in findings[0]["diagnostic"] or any("only active targets" in f["diagnostic"] for f in findings)
+
+
+
+def test_business_objects_drift_clean_when_live_matches_pin(tmp_path: Path):
+    mod = _load_module()
+    idx = mod._load_target_index()
+    ids = list(idx["catalogs"]["dea-catalog-business-objects"]["pinned"]["records"])
+    repo = _write_target_repo(tmp_path, ids)
+    findings, report = mod.check_drift(repo, "dea-catalog-business-objects")
+    assert findings == []
+    assert report["drift"] is False
+    assert report["pinned_count"] == 74
+    assert report["live_count"] == 74
+
+
+def test_business_objects_drift_detects_removed_target(tmp_path: Path):
+    mod = _load_module()
+    idx = mod._load_target_index()
+    ids = list(idx["catalogs"]["dea-catalog-business-objects"]["pinned"]["records"])
+    removed_id = ids[0]
+    repo = _write_target_repo(tmp_path, [rid for rid in ids if rid != removed_id])
+    findings, report = mod.check_drift(repo, "dea-catalog-business-objects")
+    assert report["drift"] is True
+    assert removed_id in report["removed_upstream"]
+    assert any(f["rule"] == "ES-007" and f["record_id"] == removed_id for f in findings)

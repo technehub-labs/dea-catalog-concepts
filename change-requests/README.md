@@ -10,5 +10,6 @@ This directory tracks formal change requests (CRs) for `technehub-labs/dea-catal
 | [CR-CON-05](CR-CON-05-vocabulary-target-resolution.md) | Vocabulary Growth + Cross-Catalog Target-Resolution Gate | Merged |
 | [CR-CON-06](CR-CON-06-vocabulary-completion-drift.md) | Vocabulary Completion + Target Drift Detection | Merged |
 | [CR-CON-07](CR-CON-07-entity-dossier.md) | Entity Dossier Scaffold (Concept) | Merged |
-| [CR-CON-08](CR-CON-08-cr024-concept-adoption.md) | CR-024 Concept Catalogue Adoption Contract | Proposed (this PR) | Owner confirmation of declaration surface, identity, lifecycle, admission and immutable revision boundary. |
+| [CR-CON-08](CR-CON-08-cr024-concept-adoption.md) | CR-024 Concept Catalogue Adoption Contract | Proposed | Owner confirmation of declaration surface, identity, lifecycle, admission and immutable revision boundary. |
+| [CR-CON-09](CR-CON-09-cr024-business-capabilities-business-objects-adoption.md) | CR-024 Business Capabilities and Business Objects Consumer Adoption | Proposed (this PR) | Adopt owner-approved immutable target snapshots for the existing Concept-owned `defines` relationship. |
 

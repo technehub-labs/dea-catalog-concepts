@@ -68,7 +68,7 @@ The catalogue pointer currently declares `catalog.status: proposed`. This is a c
 The current repository state is not a published, production-approved catalogue release. The main-branch revision observed when this decision was prepared is:
 
 - Version label: `unreleased`
-- Immutable Git revision: `9519b4198d80372219badd146927cfd170fa9d58`
+- Immutable Git revision: `dad90eb800dafc138767f58872dabaf3e73eb1ff`
 
 This SHA identifies an immutable observed repository state; it is not represented as a release tag or as approval for production consumption. A consumer may record it as a reproducibility baseline only where its governance policy permits an unreleased proposed catalogue. No production pin is authorised by this document.
 

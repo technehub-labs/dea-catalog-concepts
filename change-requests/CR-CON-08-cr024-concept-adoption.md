@@ -20,7 +20,7 @@ Formally confirm the Concept catalogue's declaration adapter and referenceabilit
 2. **Identifier:** `id` is the canonical entity identifier, constrained by the registry pattern `^dea:concept-[a-z0-9-]+$`. File names are not identities.
 3. **Lifecycle:** `lifecycle.status` is authoritative. The allowed states and transitions are exactly those in `reconciliation/entity-system-registry.yaml`: proposed, planned, scaffold, active, deprecated and retired. The reference-use interpretation is documented in [the Concept Catalogue Reference Contract](../docs/governance/concept-catalogue-reference-contract.md).
 4. **Admission:** There is no separate record-level admission field or admission index. Admission is evidenced by the owner-governed change request in `provenance.change_history`; lifecycle status governs subsequent referenceability. The CR-024 adapter SHALL configure no separate admission field.
-5. **Revision:** No published production release is declared. The immutable main revision observed for this confirmation is `9519b4198d80372219badd146927cfd170fa9d58`, labelled `unreleased`. It is a reproducibility baseline, not a production approval or release tag.
+5. **Revision:** No published production release is declared. The immutable main revision observed for this confirmation is `dad90eb800dafc138767f58872dabaf3e73eb1ff`, labelled `unreleased`. It is a reproducibility baseline, not a production approval or release tag.
 
 ## 3. Lifecycle and referenceability
 

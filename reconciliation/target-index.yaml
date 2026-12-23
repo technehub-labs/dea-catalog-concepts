@@ -1,20 +1,18 @@
-# Target index (CR-CON-05): committed snapshot of the live record ids
-# in the dea-catalog-business-capabilities catalog, used by the
-# cross-catalog target-resolution gate. Refresh with:
-#   python3 scripts/check_target_resolution.py --rebuild /path/to/dea-catalog-business-capabilities
-# (the snapshot pins the target catalog at a commit; refresh it in the
-# same PR that wires new edges to newly admitted target records)
+# CR-024 target snapshots for Concept -> Business Capability / Business Object defines edges.
+# Each catalogue's historical and current views intentionally share the owner-approved
+# bootstrap revision. Labels are traceability labels, not published releases.
+# Only lifecycle_status: active is eligible for new production references.
+schema_version: "1.0.0"
 snapshot:
   catalog: dea-catalog-business-capabilities
   repo: technehub-labs/dea-catalog-business-capabilities
-  commit: 22e99529b8be7bc568b13fec864d668aab6b9ff7
-  date: '2026-10-27'
-  record_count: 33
+  commit: 079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+  date: '2026-12-23'
+  record_count: 40
 records:
-- capabilities:candidate-epm-5fxren
-- capabilities:candidate-orgdesign-a7s8bf
-- capabilities:candidate-relmgmt-nu73v9
 - capabilities:capability-asset-management-judtwr
+- capabilities:capability-audit-and-assurance-management-n7qv25
+- capabilities:capability-billing-and-revenue-management-k7mwq2
 - capabilities:capability-change-management-hukdeq
 - capabilities:capability-continuity-management-v3rn6u
 - capabilities:capability-customer-management-f3n8wb
@@ -23,24 +21,289 @@ records:
 - capabilities:capability-facility-management-tx73hb
 - capabilities:capability-financial-resource-management-cd3c7c
 - capabilities:capability-financial-stewardship-c7xtfk
-- capabilities:capability-fixture-example-fxtrx2
 - capabilities:capability-idea-management-86dckf
+- capabilities:capability-incident-and-problem-management-c2wk96
 - capabilities:capability-information-management-6vjgdh
 - capabilities:capability-insight-management-ms4n9d
+- capabilities:capability-learning-and-development-b8qw5n
 - capabilities:capability-legal-matter-management-zzbd2u
 - capabilities:capability-marketing-xmc539
 - capabilities:capability-offering-management-6egkc8
 - capabilities:capability-operations-management-pm3w8k
+- capabilities:capability-order-management-t6wm3h
 - capabilities:capability-organizational-design-vanefq
 - capabilities:capability-partner-management-cp3vdb
+- capabilities:capability-policy-management-w5qb87
+- capabilities:capability-portfolio-and-investment-management-m4kw72
+- capabilities:capability-privacy-and-consent-management-h3mw69
+- capabilities:capability-product-development-q9nv34
 - capabilities:capability-regulation-management-gya4d8
 - capabilities:capability-risk-management-h9uxdw
 - capabilities:capability-security-management-wmzc7c
 - capabilities:capability-sourcing-and-procurement-esucp4
 - capabilities:capability-strategic-planning-k3rz7a
 - capabilities:capability-strategy-formulation-sf7q2x
+- capabilities:capability-subscription-and-service-management-p3n8rt
 - capabilities:capability-supplier-management-d6fuj4
+- capabilities:capability-talent-management-v2qw9c
 - capabilities:capability-technology-enablement-y6nkws
 - capabilities:capability-technology-management-maus5n
 - capabilities:capability-workforce-management-9e8d8s
 - capabilities:capability-workforce-planning-b43rhm
+catalogs:
+  dea-catalog-business-capabilities:
+    repository: technehub-labs/dea-catalog-business-capabilities
+    pinned:
+      version: git-079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+      commit: 079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+      date: '2026-12-23'
+      record_count: 40
+      records:
+        capabilities:capability-asset-management-judtwr: active
+        capabilities:capability-audit-and-assurance-management-n7qv25: active
+        capabilities:capability-billing-and-revenue-management-k7mwq2: active
+        capabilities:capability-change-management-hukdeq: active
+        capabilities:capability-continuity-management-v3rn6u: active
+        capabilities:capability-customer-management-f3n8wb: active
+        capabilities:capability-enterprise-governance-uas48u: active
+        capabilities:capability-enterprise-performance-management-5fxren: active
+        capabilities:capability-facility-management-tx73hb: active
+        capabilities:capability-financial-resource-management-cd3c7c: active
+        capabilities:capability-financial-stewardship-c7xtfk: active
+        capabilities:capability-idea-management-86dckf: active
+        capabilities:capability-incident-and-problem-management-c2wk96: active
+        capabilities:capability-information-management-6vjgdh: active
+        capabilities:capability-insight-management-ms4n9d: active
+        capabilities:capability-learning-and-development-b8qw5n: active
+        capabilities:capability-legal-matter-management-zzbd2u: active
+        capabilities:capability-marketing-xmc539: active
+        capabilities:capability-offering-management-6egkc8: active
+        capabilities:capability-operations-management-pm3w8k: active
+        capabilities:capability-order-management-t6wm3h: active
+        capabilities:capability-organizational-design-vanefq: active
+        capabilities:capability-partner-management-cp3vdb: active
+        capabilities:capability-policy-management-w5qb87: active
+        capabilities:capability-portfolio-and-investment-management-m4kw72: active
+        capabilities:capability-privacy-and-consent-management-h3mw69: active
+        capabilities:capability-product-development-q9nv34: active
+        capabilities:capability-regulation-management-gya4d8: active
+        capabilities:capability-risk-management-h9uxdw: active
+        capabilities:capability-security-management-wmzc7c: active
+        capabilities:capability-sourcing-and-procurement-esucp4: active
+        capabilities:capability-strategic-planning-k3rz7a: active
+        capabilities:capability-strategy-formulation-sf7q2x: active
+        capabilities:capability-subscription-and-service-management-p3n8rt: active
+        capabilities:capability-supplier-management-d6fuj4: active
+        capabilities:capability-talent-management-v2qw9c: active
+        capabilities:capability-technology-enablement-y6nkws: active
+        capabilities:capability-technology-management-maus5n: active
+        capabilities:capability-workforce-management-9e8d8s: active
+        capabilities:capability-workforce-planning-b43rhm: active
+    current:
+      version: git-079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+      commit: 079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+      date: '2026-12-23'
+      record_count: 40
+      records:
+        capabilities:capability-asset-management-judtwr: active
+        capabilities:capability-audit-and-assurance-management-n7qv25: active
+        capabilities:capability-billing-and-revenue-management-k7mwq2: active
+        capabilities:capability-change-management-hukdeq: active
+        capabilities:capability-continuity-management-v3rn6u: active
+        capabilities:capability-customer-management-f3n8wb: active
+        capabilities:capability-enterprise-governance-uas48u: active
+        capabilities:capability-enterprise-performance-management-5fxren: active
+        capabilities:capability-facility-management-tx73hb: active
+        capabilities:capability-financial-resource-management-cd3c7c: active
+        capabilities:capability-financial-stewardship-c7xtfk: active
+        capabilities:capability-idea-management-86dckf: active
+        capabilities:capability-incident-and-problem-management-c2wk96: active
+        capabilities:capability-information-management-6vjgdh: active
+        capabilities:capability-insight-management-ms4n9d: active
+        capabilities:capability-learning-and-development-b8qw5n: active
+        capabilities:capability-legal-matter-management-zzbd2u: active
+        capabilities:capability-marketing-xmc539: active
+        capabilities:capability-offering-management-6egkc8: active
+        capabilities:capability-operations-management-pm3w8k: active
+        capabilities:capability-order-management-t6wm3h: active
+        capabilities:capability-organizational-design-vanefq: active
+        capabilities:capability-partner-management-cp3vdb: active
+        capabilities:capability-policy-management-w5qb87: active
+        capabilities:capability-portfolio-and-investment-management-m4kw72: active
+        capabilities:capability-privacy-and-consent-management-h3mw69: active
+        capabilities:capability-product-development-q9nv34: active
+        capabilities:capability-regulation-management-gya4d8: active
+        capabilities:capability-risk-management-h9uxdw: active
+        capabilities:capability-security-management-wmzc7c: active
+        capabilities:capability-sourcing-and-procurement-esucp4: active
+        capabilities:capability-strategic-planning-k3rz7a: active
+        capabilities:capability-strategy-formulation-sf7q2x: active
+        capabilities:capability-subscription-and-service-management-p3n8rt: active
+        capabilities:capability-supplier-management-d6fuj4: active
+        capabilities:capability-talent-management-v2qw9c: active
+        capabilities:capability-technology-enablement-y6nkws: active
+        capabilities:capability-technology-management-maus5n: active
+        capabilities:capability-workforce-management-9e8d8s: active
+        capabilities:capability-workforce-planning-b43rhm: active
+  dea-catalog-business-objects:
+    repository: technehub-labs/dea-catalog-business-objects
+    pinned:
+      version: git-66460446c7e250af303756ada53ccae35372c9ee
+      commit: 66460446c7e250af303756ada53ccae35372c9ee
+      date: '2026-12-23'
+      record_count: 74
+      records:
+        objects:object-application-eewde8: active
+        objects:object-asset-w887xr: active
+        objects:object-audit-finding-jd44zy: active
+        objects:object-benefit-entitlement-yx4ckm: active
+        objects:object-bill-of-material-9skzte: active
+        objects:object-budget-h77u8h: active
+        objects:object-business-case-et8p4e: active
+        objects:object-candidate-party-s8q2mk: active
+        objects:object-care-encounter-8enzdc: active
+        objects:object-citizen-2xqsse: active
+        objects:object-configuration-item-tsn3ex: active
+        objects:object-consent-record-gacq7d: active
+        objects:object-contract-w24y9z: active
+        objects:object-course-section-j4fdpq: active
+        objects:object-coverage-area-vf8sfv: active
+        objects:object-credit-note-k6nktp: active
+        objects:object-customer-2qvphc: active
+        objects:object-deposit-account-u6hdbe: active
+        objects:object-education-program-n6mp9m: active
+        objects:object-employee-phbzym: active
+        objects:object-environment-npd5vt: active
+        objects:object-feature-flag-p5gzf7: active
+        objects:object-forecast-um3az3: active
+        objects:object-goal-h2zfhv: active
+        objects:object-grant-nhdwg9: active
+        objects:object-improvement-proposal-cwcz6m: active
+        objects:object-incident-wudf9s: active
+        objects:object-insurance-claim-g5mag3: active
+        objects:object-interconnect-agreement-dvq2ce: active
+        objects:object-invoice-z3fwgb: active
+        objects:object-journal-entry-khck7r: active
+        objects:object-lessons-learned-pvcj26: active
+        objects:object-license-na3j53: active
+        objects:object-loan-byjy28: active
+        objects:object-manufacturing-lot-pkbqev: active
+        objects:object-member-vbxqke: active
+        objects:object-network-asset-wee4fw: active
+        objects:object-offboarding-plan-djz4md: active
+        objects:object-onboarding-program-mrun5r: active
+        objects:object-order-bpy4g4: active
+        objects:object-partner-cfhqx9: active
+        objects:object-party-credential-kaqfq8: active
+        objects:object-patient-w8ry62: active
+        objects:object-payment-kgsvrg: active
+        objects:object-performance-review-k3k7n6: active
+        objects:object-policy-nd2t4y: active
+        objects:object-prepaid-balance-k65673: active
+        objects:object-price-list-4bk48j: active
+        objects:object-product-dkf9gb: active
+        objects:object-production-machine-j5z9kv: active
+        objects:object-project-5hgzd3: active
+        objects:object-public-case-ae4yg8: active
+        objects:object-purchase-order-qf4tfa: active
+        objects:object-quote-gnngfe: active
+        objects:object-release-candidate-wed4tk: active
+        objects:object-requirement-9ukadu: active
+        objects:object-retail-store-6kzkfj: active
+        objects:object-return-uwz79t: active
+        objects:object-service-instance-j5uxmb: active
+        objects:object-service-number-6axyb2: active
+        objects:object-service-q8w4ce: active
+        objects:object-shipment-mb7wgn: active
+        objects:object-sim-profile-ja8k4x: active
+        objects:object-stock-keeping-unit-x6rq8r: active
+        objects:object-subscriber-muj94k: active
+        objects:object-subscription-3v98yb: active
+        objects:object-sunset-plan-34225t: active
+        objects:object-supplier-g7m7fu: active
+        objects:object-tariff-plan-ah5q9f: active
+        objects:object-tax-record-zwqfpa: active
+        objects:object-ticket-2cudww: active
+        objects:object-training-program-r8fpt3: active
+        objects:object-transformation-plan-mpsz65: active
+        objects:object-usage-record-nax3b6: active
+    current:
+      version: git-66460446c7e250af303756ada53ccae35372c9ee
+      commit: 66460446c7e250af303756ada53ccae35372c9ee
+      date: '2026-12-23'
+      record_count: 74
+      records:
+        objects:object-application-eewde8: active
+        objects:object-asset-w887xr: active
+        objects:object-audit-finding-jd44zy: active
+        objects:object-benefit-entitlement-yx4ckm: active
+        objects:object-bill-of-material-9skzte: active
+        objects:object-budget-h77u8h: active
+        objects:object-business-case-et8p4e: active
+        objects:object-candidate-party-s8q2mk: active
+        objects:object-care-encounter-8enzdc: active
+        objects:object-citizen-2xqsse: active
+        objects:object-configuration-item-tsn3ex: active
+        objects:object-consent-record-gacq7d: active
+        objects:object-contract-w24y9z: active
+        objects:object-course-section-j4fdpq: active
+        objects:object-coverage-area-vf8sfv: active
+        objects:object-credit-note-k6nktp: active
+        objects:object-customer-2qvphc: active
+        objects:object-deposit-account-u6hdbe: active
+        objects:object-education-program-n6mp9m: active
+        objects:object-employee-phbzym: active
+        objects:object-environment-npd5vt: active
+        objects:object-feature-flag-p5gzf7: active
+        objects:object-forecast-um3az3: active
+        objects:object-goal-h2zfhv: active
+        objects:object-grant-nhdwg9: active
+        objects:object-improvement-proposal-cwcz6m: active
+        objects:object-incident-wudf9s: active
+        objects:object-insurance-claim-g5mag3: active
+        objects:object-interconnect-agreement-dvq2ce: active
+        objects:object-invoice-z3fwgb: active
+        objects:object-journal-entry-khck7r: active
+        objects:object-lessons-learned-pvcj26: active
+        objects:object-license-na3j53: active
+        objects:object-loan-byjy28: active
+        objects:object-manufacturing-lot-pkbqev: active
+        objects:object-member-vbxqke: active
+        objects:object-network-asset-wee4fw: active
+        objects:object-offboarding-plan-djz4md: active
+        objects:object-onboarding-program-mrun5r: active
+        objects:object-order-bpy4g4: active
+        objects:object-partner-cfhqx9: active
+        objects:object-party-credential-kaqfq8: active
+        objects:object-patient-w8ry62: active
+        objects:object-payment-kgsvrg: active
+        objects:object-performance-review-k3k7n6: active
+        objects:object-policy-nd2t4y: active
+        objects:object-prepaid-balance-k65673: active
+        objects:object-price-list-4bk48j: active
+        objects:object-product-dkf9gb: active
+        objects:object-production-machine-j5z9kv: active
+        objects:object-project-5hgzd3: active
+        objects:object-public-case-ae4yg8: active
+        objects:object-purchase-order-qf4tfa: active
+        objects:object-quote-gnngfe: active
+        objects:object-release-candidate-wed4tk: active
+        objects:object-requirement-9ukadu: active
+        objects:object-retail-store-6kzkfj: active
+        objects:object-return-uwz79t: active
+        objects:object-service-instance-j5uxmb: active
+        objects:object-service-number-6axyb2: active
+        objects:object-service-q8w4ce: active
+        objects:object-shipment-mb7wgn: active
+        objects:object-sim-profile-ja8k4x: active
+        objects:object-stock-keeping-unit-x6rq8r: active
+        objects:object-subscriber-muj94k: active
+        objects:object-subscription-3v98yb: active
+        objects:object-sunset-plan-34225t: active
+        objects:object-supplier-g7m7fu: active
+        objects:object-tariff-plan-ah5q9f: active
+        objects:object-tax-record-zwqfpa: active
+        objects:object-ticket-2cudww: active
+        objects:object-training-program-r8fpt3: active
+        objects:object-transformation-plan-mpsz65: active
+        objects:object-usage-record-nax3b6: active
