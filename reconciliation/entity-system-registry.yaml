@@ -1,9 +1,16 @@
 # Entity System Registry (CR-CON-02; per the Conformance Standard CS-011)
 # Per-repo lightweight slice of the General Entity System. Data-driven
-# configuration for the entity-system gate. This repo has 0 entity
-# records at the time of CR landing; the registry is declared generically
-# (no profiles) so the gate is vacuously CONFORMANT (per the Stage 5
-# staging).
+# configuration for the entity-system gate. The Concept profile and
+# lifecycle state machine were introduced in CR-CON-03; the catalogue
+# now contains governed Concept records under entities/concepts/.
+#
+# CR-024 owner-confirmed adapter:
+# - declaration records: entities/concepts/*.yaml
+# - canonical identifier: id
+# - individual lifecycle: lifecycle.status
+# - separate admission field/index: none; admission evidence is the
+#   owner-governed change recorded in provenance.change_history.
+# See docs/governance/concept-catalogue-reference-contract.md.
 
 envelope:
   file_globs:

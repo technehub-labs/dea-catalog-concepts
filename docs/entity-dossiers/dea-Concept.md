@@ -7,24 +7,22 @@ An enterprise-level concept definition that anchors shared vocabulary across cat
 ## Use (consumption contract)
 
 - Schema: `dea-metamodel/schemas/entities/concept.json` (metamodel projection vendored in `schemas/`).
-- Consumers read the published index, never scan the tree (catalog-repository-pattern §9 consumer contract).
-- Population is evidence-gated: records admit via CR with `evidence.sources`
-  (published-document / system-of-record / repository-path) and the four-stage
-  ladder passage (candidate -> corroborated -> reviewed -> canonical).
+- Authoritative declarations are record-per-file YAML documents under `entities/concepts/*.yaml`; the entity-system registry governs discovery and validation.
+- Consumers reference the canonical `id` and pin this catalogue to an immutable Git revision. Reconciliation and target-index files are not Concept declarations.
+- Admission is evidenced by an owner-governed change request in `provenance.change_history`; `lifecycle.status` governs referenceability after admission.
+- See [Concept Catalogue Reference Contract](../governance/concept-catalogue-reference-contract.md) for lifecycle, admission and CR-024 semantics.
 
 ## Material resources
 
 - Metamodel schema: `dea-metamodel/schemas/entities/concept.json`.
 - Storage layout: `dea-metaframework/docs/entity-storage-layout.md` (shard rule + path integrity).
-- Foundation CR: `change-requests/` (kit bring-up; docs/FOUNDATIONS.md §7 population gate).
-- Evidence-corpus backlog: named in the canonicalisation programme register (2026-12-06);
-  candidate corpora must satisfy the cross-industry-first rule with industry extensions
-  and the sub-classification denoted.
+- Catalogue change requests: `change-requests/` (admission and vocabulary changes).
+- Cross-catalogue reference policy: [CR-024 Concept Catalogue Adoption Contract](../../change-requests/CR-CON-08-cr024-concept-adoption.md).
 
-## Grounding (what evidence will admit records)
+## Grounding and admission
 
-Records admit on published-document evidence with cross-industry recurrence
-(>=3 implementations across >=2 corpora, the programme cadence) or a normative
-industry-architecture artifact for sector extensions. Until a corpus lands,
-this catalogue stays honestly at zero canonical records — no placeholder or
-fabricated population.
+Concept records are introduced and changed through owner-governed catalogue change requests. Each record carries `provenance.change_history` entries identifying the CR, date and change. The change request is the durable evidence for the admission or modification; it is not a second record-level admission state.
+
+The lifecycle state machine in `reconciliation/entity-system-registry.yaml` governs subsequent transitions. In particular, only `active` Concepts are eligible for new cross-catalogue references, subject to relationship and scope constraints. Deprecated and retired records remain available for historical resolution at immutable snapshots, but are not eligible for new references.
+
+The catalogue-level status in `metamodel-pointer.yaml` is independent of individual record lifecycle and remains `proposed`. Active records do not, by themselves, promote the catalogue or authorise production consumption.
