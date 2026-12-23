@@ -79,8 +79,10 @@ def test_unresolvable_target_fires(tmp_path: Path):
     _write_record(tmp_path, {"target": "capabilities:capability-nope-zzz999",
                              "scope": "dea-catalog-business-capabilities"})
     findings = mod.evaluate(tmp_path)
-    assert [f["rule"] for f in findings] == ["ES-006"]
-    assert "does not resolve" in findings[0]["diagnostic"]
+    assert [f["rule"] for f in findings] == ["ES-006", "ES-006"]
+    assert all("does not resolve" in f["diagnostic"] for f in findings)
+    assert "pinned snapshot" in findings[0]["diagnostic"]
+    assert "current snapshot" in findings[1]["diagnostic"]
 
 
 def test_resolvable_target_passes(tmp_path: Path):
