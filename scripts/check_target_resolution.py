@@ -177,7 +177,7 @@ def _snapshot_ids_from_repo(target_repo: Path, catalog_scope: str) -> tuple[set,
     if not prefix:
         raise ValueError(f"unsupported target catalogue scope: {catalog_scope}")
     ids = set()
-    pattern = re.compile(r"^id:\\s*(" + re.escape(prefix) + r"[A-Za-z0-9-]+)\\s*$", re.M)
+    pattern = re.compile(r"^id:\s*(" + re.escape(prefix) + r"[A-Za-z0-9-]+)\s*$", re.M)
     for path in target_repo.rglob("*.yaml"):
         if any(part in {".git", "node_modules", "__pycache__"} for part in path.parts):
             continue
