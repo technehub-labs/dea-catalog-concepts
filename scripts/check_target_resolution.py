@@ -104,28 +104,55 @@ def _cross_catalog_edges(record: dict, registry: dict) -> list:
 
 
 def _check_es_006(records: list, target_index: dict, registry: dict) -> list:
-    """ES-006: every cross-catalog edge dereferences against the index."""
+    """ES-006: dereference each Concept -> catalogue edge at both CR-024 pins."""
     findings = []
-    catalog = target_index.get("snapshot", {}).get("catalog", "")
-    known_ids = set(target_index.get("records", []) or [])
+    catalogs = target_index.get("catalogs", {})
+    constraints = registry.get("relationships", {}).get("type_constraints", {})
     for path, record in records:
         record_id = record.get("id", str(path))
         for i, rel in _cross_catalog_edges(record, registry):
             scope = rel.get("identity_scope", "")
             target = rel.get("target", "")
-            if catalog and scope != catalog:
+            if scope not in constraints.get(rel.get("relationship_type", ""), {}).get("target_identity_scopes", []):
                 findings.append({
                     "rule": "ES-006", "record_id": record_id,
-                    "diagnostic": (f"relationships[{i}]: identity_scope {scope!r} "
-                                   f"has no target index (index covers {catalog!r})"),
+                    "diagnostic": f"relationships[{i}]: identity_scope {scope!r} is not an allowed target scope",
                 })
                 continue
-            if target not in known_ids:
+            catalog_index = catalogs.get(scope)
+            # Backward-compatible fallback for a legacy single-catalogue index.
+            if catalog_index is None:
+                legacy = target_index.get("snapshot", {}).get("catalog", "")
+                if legacy == scope:
+                    legacy_records = set(target_index.get("records", []) or [])
+                    catalog_index = {
+                        "pinned": {"records": {rid: "active" for rid in legacy_records}},
+                        "current": {"records": {rid: "active" for rid in legacy_records}},
+                    }
+            if catalog_index is None:
                 findings.append({
                     "rule": "ES-006", "record_id": record_id,
-                    "diagnostic": (f"relationships[{i}]: target {target!r} does not "
-                                   f"resolve in the target index ({len(known_ids)} records)"),
+                    "diagnostic": f"relationships[{i}]: no approved target index for identity_scope {scope!r}",
                 })
+                continue
+            for view in ("pinned", "current"):
+                snapshot = catalog_index.get(view, {})
+                target_records = snapshot.get("records", {}) or {}
+                # Accept a list only for compatibility with the former index shape.
+                if isinstance(target_records, list):
+                    target_records = {rid: "active" for rid in target_records}
+                if target not in target_records:
+                    findings.append({
+                        "rule": "ES-006", "record_id": record_id,
+                        "diagnostic": f"relationships[{i}]: target {target!r} does not resolve in {view} snapshot for {scope} ({len(target_records)} records)",
+                    })
+                    continue
+                lifecycle = target_records[target]
+                if lifecycle != "active":
+                    findings.append({
+                        "rule": "XREF-003", "record_id": record_id,
+                        "diagnostic": f"relationships[{i}]: target {target!r} is {lifecycle!r} in {view} snapshot for {scope}; only active targets are eligible for new production references",
+                    })
     return findings
 
 
