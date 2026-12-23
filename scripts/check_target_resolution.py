@@ -167,14 +167,22 @@ def evaluate(repo_root: Path = REPO_ROOT) -> list:
 # Rebuild (snapshot refresh)
 # --------------------------------------------------------------------------- #
 
-def _snapshot_ids_from_repo(target_repo: Path) -> tuple[set, str, str]:
-    """Extract capability record ids + HEAD commit/date from a checkout."""
+def _snapshot_ids_from_repo(target_repo: Path, catalog_scope: str) -> tuple[set, str, str]:
+    """Extract canonical target ids + HEAD commit/date for the selected catalogue."""
+    prefixes = {
+        "dea-catalog-business-capabilities": "capabilities:capability-",
+        "dea-catalog-business-objects": "objects:object-",
+    }
+    prefix = prefixes.get(catalog_scope)
+    if not prefix:
+        raise ValueError(f"unsupported target catalogue scope: {catalog_scope}")
     ids = set()
+    pattern = re.compile(r"^id:\\s*(" + re.escape(prefix) + r"[A-Za-z0-9-]+)\\s*$", re.M)
     for path in target_repo.rglob("*.yaml"):
         if any(part in {".git", "node_modules", "__pycache__"} for part in path.parts):
             continue
         content = path.read_text(encoding="utf-8", errors="ignore")
-        match = re.search(r"^id:\s*(capabilities:[A-Za-z0-9-]+)\s*$", content, re.M)
+        match = pattern.search(content)
         if match:
             ids.add(match.group(1))
     commit = subprocess.run(["git", "-C", str(target_repo), "rev-parse", "HEAD"],
@@ -184,35 +192,33 @@ def _snapshot_ids_from_repo(target_repo: Path) -> tuple[set, str, str]:
     return ids, commit, date
 
 
-def check_drift(target_repo: Path) -> tuple[list, dict]:
-    """ES-007 (drift): compare the pinned snapshot against the live target catalog.
-
-    Findings fire when:
-    - a record the snapshot pins has been removed upstream (stale pin;
-      a wired target may now dangle), or
-    - a wired target is missing from the live catalog (the edge points
-    at a removed/renamed record).
-    New upstream records are reported as informational (not findings):
-    they only matter once an edge is wired to them.
-    """
+def check_drift(target_repo: Path, catalog_scope: str = "dea-catalog-business-capabilities") -> tuple[list, dict]:
+    """ES-007 (drift): compare one target catalogue's immutable pin to its live checkout."""
     target_repo = Path(target_repo).resolve()
-    live_ids, live_commit, live_date = _snapshot_ids_from_repo(target_repo)
+    live_ids, live_commit, live_date = _snapshot_ids_from_repo(target_repo, catalog_scope)
     index = _load_target_index()
-    pinned_ids = set(index.get("records", []) or [])
-    pinned_commit = index.get("snapshot", {}).get("commit", "")
+    catalog_index = index.get("catalogs", {}).get(catalog_scope)
+    if catalog_index is None:
+        raise ValueError(f"no pinned target index for {catalog_scope}")
+    pinned = catalog_index.get("pinned", {})
+    pinned_records = pinned.get("records", {}) or {}
+    if isinstance(pinned_records, list):
+        pinned_records = {rid: "active" for rid in pinned_records}
+    pinned_ids = set(pinned_records)
+    pinned_commit = pinned.get("commit", "")
 
     registry = _load_registry()
     records = _walk_records(REPO_ROOT, registry)
     wired_targets = set()
     for _, record in records:
         for _, rel in _cross_catalog_edges(record, registry):
-            if rel.get("target"):
+            if rel.get("identity_scope") == catalog_scope and rel.get("target"):
                 wired_targets.add(rel["target"])
 
     findings = []
     removed = sorted(pinned_ids - live_ids)
     for rid in removed:
-        detail = " (WIRED: an edge in this catalog points at it)" if rid in wired_targets else ""
+        detail = " (WIRED: an edge in this catalogue points at it)" if rid in wired_targets else ""
         findings.append({
             "rule": "ES-007", "record_id": rid,
             "diagnostic": (f"pinned target record no longer exists upstream "
@@ -222,11 +228,12 @@ def check_drift(target_repo: Path) -> tuple[list, dict]:
         if rid not in removed:
             findings.append({
                 "rule": "ES-007", "record_id": rid,
-                "diagnostic": (f"wired target does not exist in the live target catalog "
+                "diagnostic": (f"wired target does not exist in the live target catalogue "
                                f"(live HEAD {live_commit[:12]})"),
             })
 
     report = {
+        "catalog_scope": catalog_scope,
         "pinned_commit": pinned_commit,
         "live_commit": live_commit,
         "live_date": live_date,
@@ -285,7 +292,7 @@ def main(argv: list | None = None) -> int:
                         help="Emit findings as JSON.")
     parser.add_argument("--rebuild", metavar="TARGET_REPO",
                         help="Refresh the target index from a target catalog checkout.")
-    parser.add_argument("--check-drift", metavar="TARGET_REPO",
+    parser.add_argument("--catalog-scope", default="dea-catalog-business-capabilities",\n                        choices=["dea-catalog-business-capabilities", "dea-catalog-business-objects"],\n                        help="Target catalogue identity scope for --check-drift.")\n    parser.add_argument("--check-drift", metavar="TARGET_REPO",
                         help="Compare the pinned snapshot against a live target catalog checkout; "
                              "exit 1 if pinned records were removed upstream or a wired target is missing live.")
     args = parser.parse_args(argv)
@@ -294,7 +301,7 @@ def main(argv: list | None = None) -> int:
         return _rebuild(args.rebuild)
 
     if args.check_drift:
-        findings, report = check_drift(Path(args.check_drift))
+        findings, report = check_drift(Path(args.check_drift), args.catalog_scope)
         print(f"Target Drift Check: pinned {report['pinned_commit'][:12]} "
               f"({report['pinned_count']} records) vs live {report['live_commit'][:12]} "
               f"({report['live_count']} records)")
